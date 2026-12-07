@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: nexora-ai-platform
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DB_MODE
+        value: sqlite

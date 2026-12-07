@@ -1,0 +1,28 @@
+{
+  "name": "nexora-ai-platform",
+  "version": "1.0.0",
+  "description": "Nexora — AI Projects and Services Freelancing Platform (PUSL2019 Coursework)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "db:init-mysql": "node server/init-mysql.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "keywords": [
+    "ai-freelancing",
+    "mysql",
+    "relational-database",
+    "pusl2019",
+    "express"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0"
+  }
+}

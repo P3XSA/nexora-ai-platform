@@ -1,0 +1,6 @@
+node_modules/
+.env
+*.sqlite
+*.db
+database/runtime_local.sqlite*
+.DS_Store
