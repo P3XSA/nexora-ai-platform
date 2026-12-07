@@ -40,7 +40,11 @@ html, body {
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
+
+img, svg, video, canvas { max-width: 100%; }
+#app { overflow-x: clip; }
 
 h1, h2, h3, .display-title, .serif-title {
   font-family: var(--font-display);
@@ -308,6 +312,24 @@ input:focus, select:focus, textarea:focus {
   transform: scaleX(1);
 }
 .mkt-nav a:hover { color: var(--orange); }
+
+/* Mobile menu button — hidden on desktop, shown <=820px */
+.mkt-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-charcoal);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.mkt-menu-btn:hover { background: var(--bg-soft); }
 
 .mkt-container {
   max-width: 1240px;
@@ -886,16 +908,113 @@ tr:hover td { background: rgba(243, 237, 228, 0.45); }
   font-weight: 700;
 }
 
+/* Dashboard: recommended-projects 2-col grid (was inline in dashboard.js) */
+.rec-projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Tables: let wide tables scroll inside their wrapper instead of crushing */
+.table-wrap table { min-width: 620px; }
+
 @media (max-width: 1100px) {
   .featured-projects-grid { grid-template-columns: 1fr; }
   .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento-top, .bento-bottom, .mkt-hero, .ws-hero, .metrics-banner { grid-template-columns: 1fr; }
   .metrics-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mkt-hero { padding: 32px 0 28px; gap: 20px; }
+  .mkt-hero h1 { font-size: clamp(40px, 7vw, 56px); }
+  .hero-collage { min-height: 280px; }
 }
+
 @media (max-width: 820px) {
   .ws-shell { grid-template-columns: 1fr; }
-  .ws-sidebar { position: static; height: auto; }
-  .mkt-header { padding: 14px 20px; flex-wrap: wrap; }
-  .mkt-nav, .brand-divider, .brand-tagline { display: none; }
+  .ws-sidebar { position: static; height: auto; padding: 14px 16px; }
+  /* Workspace nav becomes a horizontal scrollable pill row, not a 10-item stack */
+  .ws-nav { flex-direction: row; overflow-x: auto; margin-top: 14px; padding-bottom: 4px; }
+  .ws-nav-item { width: auto; white-space: nowrap; flex-shrink: 0; }
+  .ws-nav-item:hover { transform: none; }
+  .ws-main { padding: 16px 20px 40px; }
+  .ws-topbar { gap: 12px; }
+  .search-box { width: 100%; }
+  .persona-select { min-width: 0; width: 100%; }
+  .persona-bar { width: 100%; }
+
+  .mkt-header { padding: 12px 16px; flex-wrap: nowrap; gap: 10px; }
+  .brand-divider, .brand-tagline { display: none; }
+  .brand-word { font-size: 22px; }
+  /* Hamburger menu: nav is a dropdown under the sticky header */
+  .mkt-menu-btn { display: inline-flex; }
+  .mkt-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 10px 16px 14px;
+    background: var(--bg-canvas);
+    border-bottom: 1px solid var(--border-hairline);
+    box-shadow: 0 18px 30px rgba(21, 21, 21, 0.1);
+  }
+  .mkt-nav.open { display: flex; }
+  .mkt-nav a { font-size: 16px; padding: 10px 2px; }
+  .mkt-nav a::after { display: none; }
+  .mkt-header .persona-bar { width: auto; flex-shrink: 0; }
+
+  .mkt-container { padding: 0 20px 48px; }
+  .mkt-hero { padding: 28px 0 24px; }
+  .mkt-hero h1 { font-size: clamp(38px, 11vw, 52px); }
+  .hero-star-inline svg { width: 32px !important; height: 32px !important; }
+  .mkt-hero p { font-size: 15px; max-width: none; }
+  .hero-collage { min-height: 240px; }
+  .collage-left { width: 150px; height: 158px; transform: rotate(-5deg) translate(14px, 24px); }
+  .collage-center { width: 185px; height: 205px; }
+  .collage-right { width: 155px; height: 163px; transform: rotate(6deg) translate(-14px, 18px); }
+  .hero-sparks { left: 12%; top: 8px; }
+
+  .services-strip { padding: 12px; gap: 8px; }
+  .services-strip-title { font-size: 13px; padding: 0 8px 0 4px; }
+  .strip-item { padding: 8px 12px; font-size: 13px; }
+  .metrics-banner { padding: 22px; gap: 20px; }
+  .metric-num { font-size: 24px; }
+  .metric-box { padding: 12px; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .table-wrap table { min-width: 560px; }
+  .modal-card { padding: 20px 18px; }
+  .modal-backdrop { padding: 12px; }
+  .toast-container { left: 16px; right: 16px; }
+  .toast { text-align: center; }
+  .mini-list-item { flex-wrap: wrap; }
+}
+
+@media (max-width: 560px) {
+  .rec-projects-grid { grid-template-columns: 1fr; }
+  .kpi-row { grid-template-columns: 1fr; }
+  .metrics-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .proj-thumb { width: 72px; height: 78px; }
+  .proj-showcase-card { padding: 12px; gap: 10px; }
+}
+
+@media (max-width: 480px) {
+  .mkt-container { padding: 0 16px 48px; }
+  .mkt-hero { padding: 22px 0 20px; gap: 12px; }
+  .mkt-hero h1 { font-size: clamp(34px, 10.5vw, 42px); line-height: 1; }
+  .hero-star-inline svg { width: 26px !important; height: 26px !important; }
+  .mkt-hero p { margin-bottom: 20px; }
+  /* Collage scaled to fit a 320-390px phone with no overflow */
+  .hero-collage { min-height: 190px; padding: 0; }
+  .collage-left { width: 112px; height: 118px; transform: rotate(-5deg) translate(10px, 18px); }
+  .collage-center { width: 142px; height: 158px; }
+  .collage-right { width: 118px; height: 124px; transform: rotate(6deg) translate(-10px, 14px); }
+  .hero-sparks { display: none; }
+  .mkt-header #btn-mkt-login { display: none; }
+  .mkt-header .btn-primary { padding: 7px 13px; font-size: 12px; }
+  .services-strip-title { display: none; }
+  .metrics-banner { padding: 18px; border-radius: 18px; }
+  .metrics-banner h2 { font-size: 24px !important; }
+  .metric-num { font-size: 20px; }
+  .section-head h2 { font-size: 24px !important; }
+  .card, .card-navy { padding: 16px; }
+  .ws-main { padding: 14px 16px 36px; }
+  .modal-card { padding: 18px 16px; }
 }

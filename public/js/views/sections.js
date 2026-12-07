@@ -40,7 +40,7 @@ export async function renderProjects(container, state, actions) {
       ${projects.map((p, idx) => `
         <div class="card">
           <div style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;">
-            <div style="flex:1; min-width:260px;">
+            <div style="flex:1; min-width:0;">
               <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
                 ${motifSvg(idx)}
                 <div>

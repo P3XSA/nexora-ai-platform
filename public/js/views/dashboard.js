@@ -136,7 +136,7 @@ export async function renderDashboard(container, state, actions) {
           </div>
           <button class="btn btn-ghost btn-sm" data-goto="projects">View All &rarr;</button>
         </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div class="rec-projects-grid">
           ${openProjects.slice(0, 2).map((p, idx) => `
             <div style="border:1px solid var(--border-hairline); border-radius:10px; padding:12px; background:var(--bg-canvas);">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">

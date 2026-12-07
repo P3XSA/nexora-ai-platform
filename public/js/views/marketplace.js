@@ -48,12 +48,14 @@ export async function renderMarketplace(container, state, actions) {
         <span class="brand-tagline">AI Projects &amp; Services<br>Freelancing Platform</span>
       </div>
 
-      <nav class="mkt-nav">
+      <nav class="mkt-nav" id="mkt-nav">
         <a class="active" data-action="go-ws" data-tab="projects">Projects</a>
         <a data-action="go-ws" data-tab="services">Services</a>
         <a data-action="go-ws" data-tab="freelancers">Talent</a>
         <a data-action="go-ws" data-tab="dashboard">Workspace</a>
       </nav>
+
+      <button id="btn-mkt-menu" class="mkt-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mkt-nav">&#9776;</button>
 
       <div class="persona-bar">
         <button id="btn-mkt-login" class="btn btn-outline btn-sm">Log in</button>
@@ -212,7 +214,20 @@ export async function renderMarketplace(container, state, actions) {
   `;
 
   container.querySelectorAll('[data-action="go-ws"]').forEach((el) => {
-    el.addEventListener('click', () => actions.navigateWorkspace(el.dataset.tab || 'dashboard'));
+    el.addEventListener('click', () => {
+      container.querySelector('#mkt-nav')?.classList.remove('open');
+      actions.navigateWorkspace(el.dataset.tab || 'dashboard');
+    });
+  });
+
+  // Mobile hamburger menu
+  const menuBtn = container.querySelector('#btn-mkt-menu');
+  const mktNav = container.querySelector('#mkt-nav');
+  menuBtn?.addEventListener('click', () => {
+    const isOpen = mktNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+    menuBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    menuBtn.innerHTML = isOpen ? '&times;' : '&#9776;';
   });
 
   container.querySelectorAll('[data-strip-cat]').forEach((el) => {
